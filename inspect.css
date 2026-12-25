@@ -1,0 +1,218 @@
+.build-credit .ix-open {
+  border: 0;
+  background: transparent;
+  color: var(--pill-red);
+  font: 700 .76rem var(--font-mono);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .build-credit { gap: .16rem .48rem; }
+  .build-credit > span:not(.build-share) { display: none; }
+}
+body:has(#inspector[open]) { overflow: hidden; }
+#inspector {
+  --base: #06274c;
+  --sheet: #083569;
+  --line: #477fa8;
+  --ice: #98eaff;
+  --white: #edfaff;
+  --gold: #ffdb76;
+  --hair: #255888;
+  --mono: "Space Mono", monospace;
+  color-scheme: dark;
+  margin: auto;
+  padding: 0;
+  width: calc(100vw - 32px);
+  max-width: 1740px;
+  height: calc(100dvh - 32px);
+  max-height: none;
+  background: var(--base);
+  color: var(--white);
+  border: 1px solid #9bdfff;
+  outline: 1px solid var(--line);
+  outline-offset: 6px;
+  overscroll-behavior: contain;
+  font: 1rem/1.45 var(--font-humanist);
+  scrollbar-color: var(--line) var(--base);
+  scrollbar-width: thin;
+}
+#inspector[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+#inspector::backdrop { background: #041d3a; }
+#inspector [hidden] { display: none; }
+#inspector :is(header,.ix-toolbar,.ix-status,.ix-range,.ix-tools,.ix-tabs,.ix-inspect label) {
+  display: flex; align-items: center;
+}
+#inspector :is(.ix-status,.ix-tools,.ix-inspect label) { justify-content: space-between; }
+#inspector header { border-bottom: 1px solid var(--ice); padding-left: 1.3rem; }
+.ix-mark { width: 46px; color: var(--ice); margin-right: 1rem; }
+.ix-name { margin-right: auto; padding: .85rem 0; }
+#inspector h2 { font: 700 clamp(1.5rem,2.6vw,2.25rem)/1.1 var(--font-display); letter-spacing: .02em; }
+#inspector small,.ix-sheet,.ix-status,.ix-info,.ix-notice,#inspector output,.ix-range,.ix-inspect label,.ix-lab label,#inspector h3 {
+  font: .74rem/1.5 var(--mono); color: var(--ice);
+}
+#inspector small, .ix-status, .ix-inspect label, .ix-range, #inspector h3, .ix-lab label {
+  text-transform: uppercase; letter-spacing: .09em;
+}
+.ix-sheet,.ix-close { align-self: stretch; border-left: 1px solid var(--line); }
+.ix-sheet { display: grid; align-content: center; padding: 0 2.2rem; }
+.ix-sheet span { font-size: 1rem; color: var(--white); }
+#inspector :is(button,select):not(.ix-scene *, .ix-measure *) {
+  font: .77rem var(--mono); color: var(--white); background: transparent;
+  border: 1px solid var(--line); border-radius: 0; padding: .64rem 1rem; cursor: pointer;
+}
+#inspector button.ix-close { width: 5.5rem; font-size: 1.6rem; border-width: 0 0 0 1px; }
+#inspector :is(button,select,textarea,.ix-stage):focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+#inspector button:hover { background: #104881; color: var(--ice); }
+#inspector .ix-copy,#inspector .ix-export { border-color: var(--ice); color: var(--ice); }
+.ix-workspace { display: grid; grid-template-columns: minmax(0,1fr) clamp(338px,30vw,470px); min-height: 0; }
+.ix-preview {
+  display: grid;
+  grid-template: auto minmax(0,1fr) auto auto / minmax(0,1fr);
+  min-width: 0;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(#79ccff23 1px,transparent 1px),linear-gradient(90deg,#79ccff23 1px,transparent 1px),
+    linear-gradient(#79ccff12 1px,transparent 1px),linear-gradient(90deg,#79ccff12 1px,transparent 1px);
+  background-size: 100px 100px,100px 100px,20px 20px,20px 20px;
+  background-position: center;
+}
+.ix-toolbar { background: var(--base); border-bottom: 1px solid var(--line); min-width: 0; }
+#inspector .ix-toolbar :is(button,select) { border-width: 0 0 0 1px; min-height: 48px; padding-inline: 1.3rem; }
+#inspector .ix-toolbar select {
+  flex: 1; min-width: 0; border: none; color: var(--white); font-size: .95rem; text-overflow: ellipsis; margin-right: 1rem;
+}
+#inspector option { background: var(--base); }
+.ix-stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; }
+.ix-stage:active { cursor: grabbing; }
+.ix-stage::before,.ix-stage::after {
+  content:""; position:absolute; inset:0 0 auto; height:8px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px);
+}
+.ix-stage::after { inset: 0 auto 0 0; width:8px; height:auto; background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 10px); }
+.ix-guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ix-measure { position: absolute; visibility: hidden; top: 0; left: 0; width: 100%; pointer-events: none; }
+.ix-plane { position: absolute; top: 50%; left: 50%; transform-origin: 0 0; pointer-events: none; }
+.ix-plane > :is(.choice-board, .recessed-card) {
+  width: 100% !important; height: 100% !important; margin: 0; min-height: 0; max-width: none;
+}
+.ix-scene *, .ix-measure * { transition: none !important; animation: none !important; pointer-events: none !important; }
+.ix-scene .ix-base > *, .ix-scene .ix-glass { visibility: hidden; }
+.ix-glass .ix-visible { visibility: visible; }
+.ix-scene .ix-glass { box-shadow: none; }
+.ix-scene:not(.ix-flat) .ix-plane {
+  outline: 2px solid #93ebffb0;
+  background: #60d5ff0e;
+}
+.ix-scene:not(.ix-flat) .ix-base {
+  border-radius: 0; border: 0; box-shadow: none;
+  background: repeating-linear-gradient(135deg,#7ce1ff30 0 1px,transparent 1px 14px) #064283b8;
+}
+.ix-scene:not(.ix-flat) .ix-selected { outline: 3px solid var(--gold); background: #ffd9780e; }
+.ix-scene:not(.ix-flat) .ix-selected .ix-glass .ix-visible { outline: 2px dashed var(--gold); outline-offset: 6px; }
+.ix-scene:not(.ix-flat) .ix-glass:not(.recessed-card--matte) :is(.card-title,.card-subtitle,.card-footer).ix-visible {
+  background: #fff9f2ed; box-shadow: 0 0 0 6px #fff9f2ed;
+}
+.ix-scene:not(.ix-flat) .ix-glass .choice-index.ix-visible { background: var(--base); color: var(--ice); box-shadow: 0 0 0 5px var(--base); }
+.ix-status { padding: .6rem 1.2rem; }
+.ix-status output { white-space: pre; }
+.ix-range { background: var(--base); border-top: 1px solid var(--line); gap: 1.25rem; padding: 1.05rem 1.25rem; }
+#inspector input[type=range] {
+  appearance: none; height: 26px; min-width: 0; flex: 1; cursor: ew-resize;
+  background: linear-gradient(var(--ice),var(--ice)) center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%) center / 100% 11px no-repeat;
+}
+#inspector input::-webkit-slider-thumb { appearance: none; width: 8px; height: 22px; background: var(--gold); }
+#inspector input::-moz-range-thumb { border-radius: 0; width: 8px; height: 22px; background: var(--gold); border: 0; }
+#inspector .ix-range output { color: var(--gold); min-width: 4ch; text-align: right; }
+.ix-panel { min-width: 0; overflow: auto; border-left: 1px solid var(--ice); scrollbar-width: thin; }
+.ix-tabs { position: sticky; top: 0; z-index: 2; background: var(--base); }
+#inspector .ix-tabs button {
+  flex: 1; border-width: 0 1px 1px 0; height: 49px; padding: 0; font-size: .76rem;
+}
+#inspector .ix-tabs button:last-child { border-right: 0; }
+#inspector .ix-tabs button[aria-pressed=true] { color: var(--base); background: var(--ice); font-weight: 700; }
+.ix-inspect,.ix-source,.ix-lab { padding: clamp(1rem,1.6vw,1.6rem); }
+#inspector h3 { margin-bottom: .75rem; }
+.ix-layers { border-top: 1px solid var(--line); }
+#inspector .ix-layers button {
+  width: 100%; display: flex; align-items: center; text-align: left;
+  border-width: 0 0 1px; padding: .55rem .35rem; font-size: .82rem; gap: 1rem;
+}
+.ix-layers button::before { content: attr(data-index); color: var(--ice); font-size: .7rem; }
+.ix-layers span { margin-left: auto; font-size: .72rem; color: #9acbec; }
+#inspector .ix-layers button[aria-pressed=true] {
+  color: var(--gold); background: #12477c; box-shadow: inset 2px 0 var(--gold);
+}
+.ix-layers button[aria-pressed=true] :is(span),.ix-layers button[aria-pressed=true]::before { color: inherit; }
+.ix-info { overflow-wrap: anywhere; margin-top: 1.15rem; }
+#inspector pre,#ix-css {
+  display: block; font: .78rem/1.6 var(--mono); width: 100%; border: 1px solid var(--hair);
+  border-left: 2px solid #689cce; background: #041f41; color: var(--white); padding: .75rem;
+  overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; margin: .55rem 0 1.1rem;
+  scrollbar-width: thin; border-radius: 0;
+}
+.ix-markup { max-height: clamp(76px,14dvh,200px); }
+#ix-css { resize: vertical; color: var(--gold); margin-bottom: .7rem; }
+#ix-css::placeholder { color: #90b6d9; }
+.ix-notice { margin-top: .5rem; }
+.ix-source p,.ix-lab p { margin-bottom: 1rem; }
+.ix-lab label { display: block; margin: 1rem 0; }
+.ix-lab output { float: right; }
+.ix-lab input { display: block; width: 100%; margin-top: .6rem; }
+.ix-bricks svg { display: block; width: 100%; height: 100%; }
+.ix-bricks rect { stroke: #d2eeff; stroke-width: .55px; }
+.ix-flat .ix-bricks:first-child { background: #2768b5; }
+.ix-flat .ix-bricks rect { stroke: none; }
+@media (max-width: 780px) {
+  #inspector[open] { display: block; width: 100%; height: 100dvh; outline: none; }
+  #inspector header { position: sticky; top: 0; z-index: 4; background: var(--base); padding-left: .75rem; }
+  .ix-name { padding: .65rem 0; }
+  #inspector small,.ix-status,#inspector output,.ix-range { font-size: .63rem; letter-spacing: .03em; }
+  #inspector h2 { font-size: clamp(1.13rem,5.6vw,1.6rem); }
+  .ix-mark { width: 30px; margin-right: .6rem; }
+  #inspector button.ix-close { width: 3.1rem; font-size: 1.12rem; padding-inline: 0; }
+  .ix-sheet { display: none; }
+  .ix-workspace { display: block; }
+  .ix-stage { height: clamp(270px,40dvh,455px); }
+  #inspector .ix-toolbar :is(button,select) { padding-inline: .75rem; min-height: 43px; font-size: .75rem; }
+  .ix-status,.ix-range { padding: .6rem .9rem; gap: .7rem; }
+  .ix-panel { height: auto; overflow: visible; border: 0; border-top: 1px solid var(--ice); }
+  .ix-tabs { position: static; }
+  #inspector .ix-layers button { padding: .65rem .45rem; }
+  #ix-css { font-size: 1rem; }
+  .ix-source pre { max-height: 55dvh; }
+}
+
+/* Plot the opening frame from the center line, then sweep across the sheets. */
+#inspector.ix-tracing { clip-path: inset(var(--frame-inset)); }
+#inspector.ix-tracing::backdrop { opacity: var(--shade, 1); }
+#inspector.ix-tracing::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame-inset);
+  pointer-events: none;
+  border: 2px solid var(--ice);
+  box-shadow: inset 0 0 22px #6ddaff80;
+  opacity: var(--trace);
+  z-index: 6;
+}
+#inspector.ix-tracing :is(header, .ix-toolbar, .ix-status, .ix-range) {
+  opacity: var(--labels);
+}
+#inspector.ix-tracing .ix-panel {
+  opacity: var(--controls);
+  transform: translateX(calc((1 - var(--controls)) * 22px));
+}
+.ix-tracing .ix-scene { opacity: var(--labels); }
+.ix-tracing .ix-guides { opacity: var(--paper); }
+.ix-tracing .ix-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 32%, #5bdfff38 49.8%, #c1f6ff 50%, transparent 50.2%);
+  transform: translateX(calc((var(--sweep) - .5) * 142%));
+  pointer-events: none;
+}
+#inspector.ix-closing .ix-workspace { pointer-events: none; }
