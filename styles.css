@@ -900,6 +900,11 @@ body {
   }
 }
 
+@media (max-width: 600px) {
+  .morph-svg { width: 100vw; }
+  .choice-label { font-size: clamp(2rem, 8.7vw, 2.7rem); }
+}
+
 @media (max-width: 768px) and (max-height: 500px) {
   .choice-board-section { padding-block: .5rem; }
   .choice-board { height: calc(100svh - 4.5rem - env(safe-area-inset-bottom)); min-height: 15rem; }
